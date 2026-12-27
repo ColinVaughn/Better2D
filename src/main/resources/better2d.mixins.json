@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "package": "org.texboobcat.better2d.mixin",
+  "compatibilityLevel": "${java}",
+  "plugin": "org.texboobcat.better2d.mixin.Better2DMixinPlugin",
+  "client": [
+    "BufferSourceMixin",
+    "BufferUploaderMixin",
+    "EntityRenderDispatcherMixin",
+    "GameRendererMixin",
+    "IrisSegmentRendererMixin",
+    "IrisShadowRendererMixin",
+    "ItemEntityMixin",
+    "ItemEntityRendererMixin",
+    "ItemRendererAccessor",
+    "ItemRendererMixin",
+    "LevelRendererMixin",
+    "LevelRendererPackMixin",
+    "OutlineColorAccessor",
+    "ProgramMixin",
+    "RenderBuffersMixin",
+    "RenderSystemAccessor",
+    "RenderTypeMixin",
+    "SimpleBakedModelMixin",
+    "SpriteContentsAccessor",
+    "VertexBufferMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
