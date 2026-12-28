@@ -10,6 +10,24 @@ items from other mods.
 
 To turn it off, set `enabled=false` in `config/better2d.properties` and restart the game.
 
+## Fabric support
+
+Fabric support has been dropped. If you want it, you can fork the repo, revert commit
+[`8ce5a30`](https://github.com/ColinVaughn/Better2D/commit/8ce5a30), and release it yourself. The MIT license allows it,
+just keep the license notice in there.
+
+```sh
+git revert 8ce5a30
+```
+
+My other mods will also drop Fabric support later. Doing it here took very few code changes.
+
+AI was used for automated testing: compatibility with other mods, crashes, and performance. Replacing rendering is
+technically challenging and requires a lot of linear algebra and some Calc 3 vector math, and getting any of it wrong
+would cause incorrect rendering and crashes.
+
+The Fabric Discord is toxic. They yap about everything, but clearly AI-generated UIs are ignored.
+
 ## Limitations
 
 Vanilla draws an item itself when Better2D can't reproduce it. The main cases:
