@@ -4,7 +4,7 @@ Better2D makes dropped items cheaper to draw. Each item model is uploaded to the
 drawn together with instancing. This covers flat items, blocks, glass, chests, banners, shields, glowing items and most
 items from other mods.
 
-- Client-side only, for Minecraft 1.21 and 1.21.1 on Fabric and NeoForge
+- Client-side only, for Minecraft 1.21 and 1.21.1 on NeoForge
 - No dependencies
 - Works with Sodium, Iris shader packs, and resource packs that replace item shaders
 
@@ -33,17 +33,18 @@ To add a Minecraft version, add a `match(...)` line in `settings.gradle.kts` and
 ## Benchmark
 
 ```sh
-./bench.sh fabric flat
-WITH=iris PACK=<file in run/shaderpacks> ./bench.sh fabric mixed
+./bench.sh flat
+PACK=<file in run/shaderpacks> ./bench.sh mixed
 ```
 
 The script builds a test world and renders the same frozen frame with the mod off and on. Frame times, screenshots, a
 pixel diff and JFR recordings go to `run/better2d-bench/`. If the "other programs" figure is above one or two cores, the
 timings are unreliable. Release jars do not include the benchmark.
 
-The scenes are listed in `bench.sh`. For `modded`, put the mods in `run/mods` and use `neoforge`.
+The scenes are listed in `bench.sh`. To test with other mods, put them in `run/mods`; the `modded` scene drops their
+items, and `PACK` needs Iris and Sodium there.
 
-Extra options go in the third argument, for example `./bench.sh fabric mixed "-Dbetter2d.bench.glow=true"`:
+Extra options go in the second argument, for example `./bench.sh mixed "-Dbetter2d.bench.glow=true"`:
 
 | Option (`-Dbetter2d.bench.<name>=`) | Effect |
 |---|---|

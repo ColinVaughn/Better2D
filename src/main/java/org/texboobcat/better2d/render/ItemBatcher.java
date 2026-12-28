@@ -6,7 +6,6 @@ import java.util.List;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.item.ItemColors;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.OutlineBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -31,6 +30,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 import net.minecraft.world.level.block.StainedGlassPaneBlock;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.texboobcat.better2d.Better2D;
@@ -581,13 +581,9 @@ public final class ItemBatcher {
         }
         if (mode != Mode.VANILLA) state.ids = IrisCompat.itemIds(stack.getItem());
 
-        state.bob = true;
-        state.spread = true;
-        //? if neoforge {
-        /*var extensions = net.neoforged.neoforge.client.extensions.common.IClientItemExtensions.of(stack);
+        var extensions = IClientItemExtensions.of(stack);
         state.bob = extensions.shouldBobAsEntity(stack);
         state.spread = extensions.shouldSpreadAsEntity(stack);
-        *///?}
 
         var ground = model.getTransforms().getTransform(ItemDisplayContext.GROUND);
         state.gui3d = model.isGui3d();
@@ -689,12 +685,8 @@ public final class ItemBatcher {
         // Only matters with Fabulous graphics; same condition as in ItemRenderer.render
         boolean direct = !(stack.getItem() instanceof BlockItem item)
             || !(item.getBlock() instanceof HalfTransparentBlock) && !(item.getBlock() instanceof StainedGlassPaneBlock);
-        //? if neoforge {
-        /*List<RenderType> types = model.getRenderTypes(stack, direct);
+        List<RenderType> types = model.getRenderTypes(stack, direct);
         return types.size() == 1 ? types.get(0) : null;
-        *///?} else {
-        return ItemBlockRenderTypes.getRenderType(stack, direct);
-        //?}
     }
 
     private static int copies(int count) {

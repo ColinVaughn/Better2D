@@ -82,8 +82,6 @@ tasks {
 
         val mixinJava = "JAVA_${requiredJava.majorVersion}"
         filesMatching("*.mixins.json") { expand("java" to mixinJava) }
-
-        exclude("fabric.mod.json", "*.ct", "*.classtweaker")
     }
 
     named("createMinecraftArtifacts") {

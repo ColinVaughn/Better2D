@@ -58,8 +58,8 @@ record Placement(ItemDisplayContext context, long a, long b, long c, int normals
     /**
      * For items that are only turned and scaled evenly: these share one mesh, even while they tumble.
      *
-     * @param changing also accept uneven scaling. Its normals are right on Fabric; on NeoForge some are too long, which
-     *                 does not show while an item changes shape
+     * @param changing also accept uneven scaling. Some of its normals are too long, which does not show
+     *                 while an item changes shape
      * @return null if the matrix does more than that
      */
     static Placement turn(ItemDisplayContext context, boolean leftHand, int overlay, Matrix4f m, Matrix3f normal, boolean changing) {

@@ -152,8 +152,7 @@ public final class ItemMesh {
                 out[o++] = in[i + 5];
                 float nx = face.getX(), ny = face.getY(), nz = face.getZ();
                 int color = -1;
-                //? if neoforge {
-                /*// NeoForge honors color, light and normals baked into the quad
+                // NeoForge honors color, light and normals baked into the quad
                 if (in[i + 6] != 0) return rejected;
                 color = in[i + 3];
                 if (color >>> 24 != 0xFF) return rejected;
@@ -162,7 +161,6 @@ public final class ItemMesh {
                     ny = (byte) (in[i + 7] >> 8) / 127F;
                     nz = (byte) (in[i + 7] >> 16) / 127F;
                 }
-                *///?}
                 pose.transformNormal(nx, ny, nz, v);
                 out[o++] = snorm8(v.x) | snorm8(v.y) << 8 | snorm8(v.z) << 16 | slot << 24;
                 out[o++] = color;

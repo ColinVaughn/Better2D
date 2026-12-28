@@ -5,13 +5,8 @@ mod.version = "0.1.0"
 mod.authors = "TexBoobCat"
 mod.description = "Draws dropped items with GPU instancing."
 
-deps.fabric_loader = "0.20.1"
-
 ["1.21.1"]
 mod.mc_releases = ["1.21", "1.21.1"]
-
-[fabric."1.21.1"]
-mod.mc_compat = ">=1.21 <=1.21.1"
 
 [neoforge."1.21.1"]
 mod.mc_compat = "[1.21, 1.21.1]"

@@ -2,7 +2,6 @@ pluginManagement {
     repositories {
         mavenCentral()
         gradlePluginPortal()
-        maven("https://maven.fabricmc.net/") { name = "FabricMC" }
         maven("https://maven.neoforged.net/releases/") { name = "NeoForged" }
         maven("https://maven.kikugie.dev/releases") { name = "KikuGie Releases" }
         maven("https://maven.kikugie.dev/snapshots") { name = "KikuGie Snapshots" }
@@ -11,9 +10,6 @@ pluginManagement {
 
 plugins {
     id("dev.kikugie.stonecutter") version "0.9.8"
-
-    // Remapping Loom for obfuscated 1.21.x, non-remapping Loom for unobfuscated 26.1+
-    id("dev.kikugie.loom-back-compat") version "0.4.3"
 
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
@@ -25,10 +21,10 @@ stonecutter {
             for (loader in loaders) version("$project-$loader", version).buildscript("build.$loader.gradle.kts")
         }
 
-        match("1.21.1", "fabric", "neoforge")
+        match("1.21.1", "neoforge")
 
-        // The source in git is kept in the 1.21.1 Fabric state.
-        vcsVersion = "1.21.1-fabric"
+        // The source in git is kept in the 1.21.1 state.
+        vcsVersion = "1.21.1-neoforge"
     }
 }
 
