@@ -486,14 +486,19 @@ public final class ItemBatcher {
     }
 
     private static final Matrix4f PLACE = new Matrix4f();
+    private static final Vector3f SHIFT = new Vector3f();
     private static final int NO_SPIN = pack(0F, 1F);
 
     private static boolean putCopy(CapturedItems.Recording recording, float x, float y, float z, float sin, float cos, int light, ItemStack stack, ItemRenderer renderer, int ids) {
         PLACE.set(cos, 0F, -sin, 0F, 0F, 1F, 0F, 0F, sin, 0F, cos, 0F, x, y, z, 1F);
-        ItemMesh mesh = recording.meshAt(PLACE, stack, renderer, light);
+        ItemMesh mesh = recording.sharedMeshAt(PLACE, stack, renderer, light, SHIFT);
+        if (mesh == null) {
+            SHIFT.zero();
+            mesh = recording.meshAt(PLACE, stack, renderer, light);
+        }
         if (mesh == null) return false;
         begin(mesh);
-        put(mesh, false, x, y, z, NO_SPIN, light, -1, -1, ids);
+        put(mesh, false, x + SHIFT.x, y + SHIFT.y, z + SHIFT.z, NO_SPIN, light, -1, -1, ids);
         return true;
     }
 

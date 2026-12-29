@@ -29,7 +29,7 @@ import org.texboobcat.better2d.mixin.ItemRendererAccessor;
 /** Item renderers that imitate what other mods do; enabled with {@code -Dbetter2d.bench.odd=true}. */
 public final class OddItems {
     private static final boolean ENABLED = Boolean.getBoolean("better2d.bench.odd");
-    private static final ResourceLocation TEXTURE = ResourceLocation.withDefaultNamespace("textures/block/furnace_front.png");
+    static final ResourceLocation TEXTURE = ResourceLocation.withDefaultNamespace("textures/block/furnace_front.png");
     private static final float[][] FACES = {
         {0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, -1}, {1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1},
         {0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, -1, 0, 0}, {1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0},
@@ -197,7 +197,7 @@ public final class OddItems {
         }
     }
 
-    private static void cube(PoseStack.Pose pose, VertexConsumer out, int light, int overlay, int color, float size) {
+    static void cube(PoseStack.Pose pose, VertexConsumer out, int light, int overlay, int color, float size) {
         for (float[] face : FACES) {
             for (int v = 0; v < 12; v += 3) {
                 out.addVertex(pose, face[v] * size, face[v + 1] * size, face[v + 2] * size).setColor(color).setUv(v == 0 || v == 3 ? 0 : 1, v == 0 || v == 9 ? 1 : 0)

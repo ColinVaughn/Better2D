@@ -38,6 +38,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.AbstractSkullBlock;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
+import org.joml.Vector3f;
 import org.texboobcat.better2d.Better2D;
 import org.texboobcat.better2d.mixin.RenderSystemAccessor;
 
@@ -48,11 +49,12 @@ import org.texboobcat.better2d.mixin.RenderSystemAccessor;
  */
 public final class CapturedItems {
     /** Unlikely light values, to see what a renderer does with the light it is given. */
-    private static final int LIGHT = LightTexture.pack(7, 11), OTHER_LIGHT = LightTexture.pack(0, 0);
+    static final int LIGHT = LightTexture.pack(7, 11);
+    private static final int OTHER_LIGHT = LightTexture.pack(0, 0);
     /** Still recordings leave their vertices behind when dropped, so they are kept longer. */
     private static final long IDLE_MS = 5000, STILL_IDLE_MS = 60_000;
     private static final int LIMIT = 8192;
-    private static final long CHECK_MS = 2000;
+    static final long CHECK_MS = 2000;
     private static final int SETTLED = 20;
 
     private static final Map<Object, Recording> RECORDINGS = new HashMap<>();
@@ -61,8 +63,8 @@ public final class CapturedItems {
     private static final Map<Checked, Boolean> CHECKED = new HashMap<>();
     private static long prunedAt, placedPrunedAt;
     /** Animated recordings last for one of these: a frame, unless a shader pack goes on or off. */
-    private static int pass;
-    private static long now;
+    static int pass;
+    static long now;
 
     private static boolean recording, impossible;
     private static Recorder recorder;
@@ -465,6 +467,7 @@ public final class CapturedItems {
         /** State set by hand for a draw belongs to the pass it was recorded in. */
         private final boolean direct, firstShadowMap = shadowMap;
         private long checkAt, usedAt;
+        private Billboard billboard;
 
         private static final class Variant {
             ItemMesh mesh;
@@ -528,6 +531,13 @@ public final class CapturedItems {
             checkAt = now + CHECK_MS;
             Recorder again = draw(stack, model, renderer, LIGHT, placement);
             return again == null || again.fingerprint() != fingerprint;
+        }
+
+        ItemMesh sharedMeshAt(Matrix4f at, ItemStack stack, ItemRenderer renderer, int light, Vector3f shift) {
+            usedAt = now;
+            if (billboard == null) billboard = new Billboard();
+            return billboard.meshAt(at, usesLight ? light : LIGHT, usesLight ? Recorder.NONE : LIGHT,
+                (place, placeLight) -> draw(stack, model, renderer, placeLight, placement, place, true), shift);
         }
 
         /** @return the copy at this place, spin included, for this pass only; null if the item's own renderer has to draw it */

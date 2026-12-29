@@ -68,6 +68,7 @@ Extra options go in the second argument, for example `./bench.sh mixed "-Dbetter
 |---|---|
 | `odd=true` | Uses renderers that only other mods would have, and adds armor stands wearing items |
 | `glow=true` | Makes a third of the items glow |
+| `billboard=true` | Makes items with their own renderer face the camera (`special` scene); add `opaque=true` to leave out see-through ones, which vanilla does not sort among each other |
 | `hook=true` | Simulates a mod with code in `ItemEntityRenderer` |
 | `tilt=true` | Simulates a mod that changes the pose of items; add `tumble=true` or `squash=true` to vary it |
 | `nested=true` | Draws the level inside itself, like a portal |
