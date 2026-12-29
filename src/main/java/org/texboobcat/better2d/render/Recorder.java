@@ -186,6 +186,23 @@ final class Recorder {
         return true;
     }
 
+    /** Whether this is the other recording with every vertex moved by the same amount, which {@code shift} receives. */
+    boolean isShifted(Recorder from, Vector3f shift) {
+        if (parts.size() != from.parts.size()) return false;
+        shift.zero();
+        boolean known = false;
+        for (Map.Entry<Target, Part> entry : parts.entrySet()) {
+            Part a = entry.getValue(), b = from.parts.get(entry.getKey());
+            if (b == null || a.count != b.count) return false;
+            if (!known && a.count > 0) {
+                shift.set(a.difference(b, 0), a.difference(b, 1), a.difference(b, 2));
+                known = true;
+            }
+            if (!a.isShifted(b, shift)) return false;
+        }
+        return true;
+    }
+
     /**
      * For two recordings with the same number of vertices: the parts whose normals should have turned with the item but are
      * the same in both. Other deviations are ignored, because some models have normals too long to be recorded exactly.
@@ -310,6 +327,26 @@ final class Recorder {
             this.type = target.type;
             this.shared = target.shared;
             this.direct = target.direct;
+        }
+
+        float difference(Part other, int at) {
+            return Float.intBitsToFloat(data[at]) - Float.intBitsToFloat(other.data[at]);
+        }
+
+        boolean isShifted(Part from, Vector3f shift) {
+            for (int at = 0; at < count * INTS; at += INTS) {
+                float moved = Math.abs(difference(from, at) - shift.x) + Math.abs(difference(from, at + 1) - shift.y) + Math.abs(difference(from, at + 2) - shift.z);
+                float uv = Math.abs(difference(from, at + 3)) + Math.abs(difference(from, at + 4));
+                boolean same = moved < 1.0E-3F && uv < 1.0E-3F && normalDifference(data[at + 5], from.data[at + 5]) <= 2
+                    && data[at + 6] == from.data[at + 6] && data[at + LIGHT] == from.data[at + LIGHT] && data[at + OVERLAY] == from.data[at + OVERLAY];
+                if (!same) return false;
+            }
+            return true;
+        }
+
+        private static int normalDifference(int a, int b) {
+            int x = Math.abs((byte) a - (byte) b), y = Math.abs((byte) (a >> 8) - (byte) (b >> 8)), z = Math.abs((byte) (a >> 16) - (byte) (b >> 16));
+            return Math.max(x, Math.max(y, z));
         }
 
         boolean isLines() {

@@ -322,6 +322,7 @@ public final class Bench {
 
     private static boolean isSpecial(Item item) {
         var model = MC.getItemRenderer().getItemModelShaper().getItemModel(item);
+        if (BillboardItems.ENABLED) return model != null && model.isCustomRenderer();
         return model != null && model.isCustomRenderer()
             || item instanceof BlockItem block && net.minecraft.client.renderer.ItemBlockRenderTypes.getChunkRenderType(block.getBlock().defaultBlockState()) == net.minecraft.client.renderer.RenderType.translucent()
             || List.of("trident", "spyglass", "wolf_armor", "filled_map", "compass", "clock").contains(BuiltInRegistries.ITEM.getKey(item).getPath());
